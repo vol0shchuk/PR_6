@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Книжковий магазин</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+    <h2>Книжковий магазин</h2>
+    <div class="cart-icon" onclick="openCart()">
+        🛒
+        <div class="cart-count" id="cartCount">0</div>
+    </div>
+</header>
+
+<div id="productsPage">
+    <div class="products">
+
+        <div class="product">
+            <img src="img/ДвірШипівІТроянд.jpg">
+            <h3>Двір Шипів і Троянд</h3>
+            <p>Ціна: 500 грн</p>
+            <p>Автор: Сара Дж. Маас</p>
+            <button onclick="addToCartModal('Двір Шипів і Троянд', 500)">Додати у корзину</button>
+        </div>
+
+        <div class="product">
+            <img src="img/КафеНаКраюСвіту.png">
+            <h3>Кафе на краю Світу</h3>
+            <p>Ціна: 450 грн</p>
+            <p>Автор: Джон П. Стрелекі</p>
+            <button onclick="addToCartModal('Кафе на краю Світу', 450)">Додати у корзину</button>
+        </div>
+
+        <div class="product">
+            <img src="img/КолиЗавмираєСерце.jpg">
+            <h3>Коли завмирає серце</h3>
+            <p>Ціна: 300 грн</p>
+            <p>Автор: Еліс Осман</p>
+            <button onclick="addToCartModal('Коли завмирає серце', 300)">Додати у корзину</button>
+        </div>
+
+        <div class="product">
+            <img src="img/СмертьНаНілі.jpg">
+            <h3>Смерть на Нілі</h3>
+            <p>Ціна: 550 грн</p>
+            <p>Автор: Агата Крісті</p>
+            <button onclick="addToCartModal('Смерть на Нілі', 550)">Додати у корзину</button>
+        </div>
+
+        <div class="product">
+            <img src="img/Часодії.jpg">
+            <h3>Часодії</h3>
+            <p>Ціна: 400 грн</p>
+            <p>Автор: Наталія Щерба</p>
+            <button onclick="addToCartModal('Часодії', 400)">Додати у корзину</button>
+        </div>
+
+        <div class="product">
+            <img src="img/220Маршрутів.jpg">
+            <h3>220 Маршрутів</h3>
+            <p>Ціна: 500 грн</p>
+            <p>Автор: Малгожата Гутовська-Адамчик</p>
+            <button onclick="addToCartModal('220 Маршрутів', 500)">Додати у корзину</button>
+        </div>
+
+        <div class="product">
+            <img src="img/Воно.jpg">
+            <h3>Воно</h3>
+            <p>Ціна: 759 грн</p>
+            <p>Автор: Стівен Кінг</p>
+            <button onclick="addToCartModal('Воно', 759)">Додати у корзину</button>
+        </div>
+
+        <div class="product">
+            <img src="img/МаленькийПринц.jpg">
+            <h3>Маленький Принц</h3>
+            <p>Ціна: 230 грн</p>
+            <p>Автор: Антуан де Сент-Екзюпері</p>
+            <button onclick="addToCartModal('Маленький Принц', 230)">Додати у корзину</button>
+        </div>
+    </div>
+</div>
+
+<div id="cartPage" class="cart-page">
+    <h2>Корзина</h2>
+    <div id="cartItems"></div>
+    <button onclick="alert('Оплата успішна!')">Оплатити</button>
+    <button onclick="goBack()">Повернутись до покупок</button>
+</div>
+
+<!-- МОДАЛЬНІ ВІКНА -->
+<div class="modal-bg" id="modalEmpty"><div class="modal"><p>Корзина пуста</p><button onclick="closeModal('modalEmpty')">OK</button></div></div>
+
+<div class="modal-bg" id="modalQty">
+    <div class="modal">
+        <p>Вкажіть кількість:</p>
+        <input type="number" id="qtyInput" value="1" min="1">
+        <button onclick="confirmAdd()">Додати</button>
+    </div>
+</div>
+
+<div class="modal-bg" id="modalAdded">
+    <div class="modal">
+        <p>Товар додано!</p>
+        <button onclick="openCart()">Перейти у корзину</button>
+        <button onclick="closeModal('modalAdded')">Повернутись до покупок</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
